@@ -11,7 +11,7 @@ public class Students implements Serializable {
     private String phone;
 
     // Constructor
-    public Students(String username, String fullName, String email, String password, String gender) {
+    public Students(String username, String fullName, String email, String password, String gender, String phone) {
         this.username = username;
         this.fullName = fullName;
         this.email = email;
