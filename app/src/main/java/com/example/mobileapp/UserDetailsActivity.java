@@ -1,17 +1,7 @@
 package com.example.mobileapp;
 
 import android.content.Intent;
-<<<<<<< HEAD
-<<<<<<< HEAD
 import android.net.Uri;
-=======
-<<<<<<< HEAD
-=======
-import android.net.Uri;
->>>>>>> 3771dc5 (Update Students.java model)
->>>>>>> 3344332 (Update Students.java model)
-=======
->>>>>>> bff8c03 (Initial commit)
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -20,20 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class UserDetailsActivity extends AppCompatActivity {
 
-    private TextView tvWelcome, tvUserInfo, tvLoginTime;
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private Button btnLogout, btnAUCA; // Added AUCA button
-=======
-<<<<<<< HEAD
-    private Button btnLogout;
-=======
-    private Button btnLogout, btnAUCA; // Added AUCA button
->>>>>>> 3771dc5 (Update Students.java model)
->>>>>>> 3344332 (Update Students.java model)
-=======
-    private Button btnLogout;
->>>>>>> bff8c03 (Initial commit)
+    private TextView tvWelcome, tvUserInfo, tvLoginTime, tvPhone, tvEmail, tvGender;
+    private Button btnLogout, btnAUCA;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,18 +27,11 @@ public class UserDetailsActivity extends AppCompatActivity {
         tvWelcome = findViewById(R.id.tv_welcome);
         tvUserInfo = findViewById(R.id.tv_user_info);
         tvLoginTime = findViewById(R.id.tv_login_time);
+        tvPhone = findViewById(R.id.tv_phone);
+        tvEmail = findViewById(R.id.tv_email);
+        tvGender = findViewById(R.id.tv_gender);
         btnLogout = findViewById(R.id.btn_logout);
-<<<<<<< HEAD
-<<<<<<< HEAD
-        btnAUCA = findViewById(R.id.btn_auca); // Initialize AUCA button
-=======
-<<<<<<< HEAD
-=======
-        btnAUCA = findViewById(R.id.btn_auca); // Initialize AUCA button
->>>>>>> 3771dc5 (Update Students.java model)
->>>>>>> 3344332 (Update Students.java model)
-=======
->>>>>>> bff8c03 (Initial commit)
+        btnAUCA = findViewById(R.id.btn_auca);
     }
 
     private void displayUserInfo() {
@@ -68,15 +39,14 @@ public class UserDetailsActivity extends AppCompatActivity {
         String username = intent.getStringExtra("username");
         String fullName = intent.getStringExtra("fullName");
         String email = intent.getStringExtra("email");
+        String phone = intent.getStringExtra("phone");
+        String gender = intent.getStringExtra("gender");
 
-        if (username != null) {
-            tvWelcome.setText("Welcome back, " + username + "!");
-            tvUserInfo.setText("Username: " + username);
-        } else if (fullName != null && email != null) {
-            tvWelcome.setText("Welcome, " + fullName + "!");
-            tvUserInfo.setText("Name: " + fullName + "\nEmail: " + email);
-        }
-
+        tvWelcome.setText("Welcome, " + (fullName != null ? fullName : username) + "!");
+        tvUserInfo.setText("Username: " + username + "\nName: " + fullName);
+        tvEmail.setText(email);
+        tvPhone.setText(phone);
+        tvGender.setText("Gender: " + gender);
         tvLoginTime.setText("Login Time: " + java.text.DateFormat.getDateTimeInstance().format(new java.util.Date()));
     }
 
@@ -90,26 +60,25 @@ public class UserDetailsActivity extends AppCompatActivity {
                 finish();
             }
         });
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> 3344332 (Update Students.java model)
 
         btnAUCA.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Open AUCA website in browser
                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.auca.ac.rw/"));
                 startActivity(browserIntent);
             }
         });
-<<<<<<< HEAD
-=======
->>>>>>> 3771dc5 (Update Students.java model)
->>>>>>> 3344332 (Update Students.java model)
-=======
->>>>>>> bff8c03 (Initial commit)
+
+        tvPhone.setOnClickListener(v -> {
+            String phone = tvPhone.getText().toString();
+            Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone));
+            startActivity(dialIntent);
+        });
+
+        tvEmail.setOnClickListener(v -> {
+            String email = tvEmail.getText().toString();
+            Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + email));
+            startActivity(emailIntent);
+        });
     }
 }
