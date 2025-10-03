@@ -9,10 +9,12 @@ import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import com.example.mobileapp.model.Students;
+import com.example.mobileapp.model.StudentDatabase;
 
 public class SignUpActivity extends AppCompatActivity {
 
-    private EditText etFullName, etEmail, etPassword, etConfirmPassword;
+    private EditText etFullName, etEmail, etPassword, etConfirmPassword, etPhone;
     private RadioGroup rgGender;
     private CheckBox cbTerms;
     private Button btnSignUp, btnBackToLogin;
@@ -29,6 +31,7 @@ public class SignUpActivity extends AppCompatActivity {
     private void initializeViews() {
         etFullName = findViewById(R.id.et_full_name);
         etEmail = findViewById(R.id.et_email);
+        etPhone = findViewById(R.id.et_phone);
         etPassword = findViewById(R.id.et_password_signup);
         etConfirmPassword = findViewById(R.id.et_confirm_password);
         rgGender = findViewById(R.id.rg_gender);
@@ -56,10 +59,11 @@ public class SignUpActivity extends AppCompatActivity {
     private void handleSignUp() {
         String fullName = etFullName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
+        String phone = etPhone.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
         String confirmPassword = etConfirmPassword.getText().toString().trim();
 
-        if (fullName.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+        if (fullName.isEmpty() || email.isEmpty() || phone.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
             Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -79,14 +83,24 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
+        String username = email.split("@")[0];
+        String gender = (rgGender.getCheckedRadioButtonId() == R.id.rb_male) ? "Male" : "Female";
+
+        Students student = new Students(username, fullName, email, password, gender, phone);
+        StudentDatabase.addStudent(student);
+
         Toast.makeText(this, "Sign up successful!", Toast.LENGTH_SHORT).show();
-        navigateToUserDetails(fullName, email);
+
+        navigateToUserDetails(student);
     }
 
-    private void navigateToUserDetails(String fullName, String email) {
+    private void navigateToUserDetails(Students student) {
         Intent intent = new Intent(SignUpActivity.this, UserDetailsActivity.class);
-        intent.putExtra("fullName", fullName);
-        intent.putExtra("email", email);
+        intent.putExtra("username", student.getUsername());
+        intent.putExtra("fullName", student.getFullName());
+        intent.putExtra("email", student.getEmail());
+        intent.putExtra("phone", student.getPhone());
+        intent.putExtra("gender", student.getGender());
         startActivity(intent);
     }
 }
