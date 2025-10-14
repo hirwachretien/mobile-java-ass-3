@@ -18,8 +18,19 @@
             android:exported="true" />
 
         <activity
-            android:name=".UserDetailsActivity"
+            android:name=".StudentDetailsActivity"
             android:exported="true" />
+
+        <activity android:name=".FacultyListActivity"
+            android:exported="true" />
+        <activity android:name=".AddFacultyActivity"
+            android:exported="true" />
+        <!-- later: FacultyDetailsActivity, CourseListActivity, AddStudentActivity, etc. -->
+        <activity android:name=".FacultyDetailsActivity"
+            android:exported="true" />
+        <activity android:name=".AddStudentActivity"
+            android:exported="true" />
+
 
         <activity
             android:name=".SignUpActivity"
