@@ -95,7 +95,7 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private void navigateToUserDetails(Students student) {
-        Intent intent = new Intent(SignUpActivity.this, UserDetailsActivity.class);
+        Intent intent = new Intent(SignUpActivity.this, StudentDetailsActivity.class);
         intent.putExtra("username", student.getUsername());
         intent.putExtra("fullName", student.getFullName());
         intent.putExtra("email", student.getEmail());
