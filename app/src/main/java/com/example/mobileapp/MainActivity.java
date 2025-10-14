@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void navigateToUserDetails(String username) {
-        Intent intent = new Intent(MainActivity.this, UserDetailsActivity.class);
+        Intent intent = new Intent(MainActivity.this, StudentDetailsActivity.class);
         intent.putExtra("username", username);
         startActivity(intent);
     }
