@@ -1,20 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:padding="16dp"
     android:orientation="vertical"
+    android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- Faculties Table -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"> <!-- Fill remaining space -->
+
+        <TableLayout
+            android:id="@+id/tableFaculties"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:dividerHeight="1dp"
+            android:stretchColumns="1,2" /> <!-- Stretch Name and Dean -->
+    </ScrollView>
+
+    <!-- Add Faculty Button at bottom -->
     <Button
         android:id="@+id/btnAddFaculty"
+        android:text="Add New Faculty"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:text="Add Faculty" />
-
-    <ListView
-        android:id="@+id/lvFaculties"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="12dp"/>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" />
 
 </LinearLayout>

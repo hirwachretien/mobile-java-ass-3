@@ -1,99 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center"
-    android:background="#f5f5f5">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Welcome Back!"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textColor="#2196F3"
-        android:layout_marginBottom="40dp" />
+    android:background="?attr/colorSurfaceContainer"
+    tools:context=".activities.MainActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="#ffffff"
-        android:padding="20dp"
-        android:elevation="4dp">
+        android:padding="24dp">
 
+        <!-- Header Section -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="32dp"
+            android:text="@string/app_name"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" />
+
+        <!-- Navigation Section -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Login to your account"
-            android:textSize="18sp"
-            android:textColor="#333333"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="16dp"
+            android:text="Main Menu"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Username"
-            android:textSize="14sp"
-            android:textColor="#666666" />
-
-        <EditText
-            android:id="@+id/et_username"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:hint="Enter your username"
-            android:inputType="text"
-            android:background="@android:drawable/edit_text"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Password"
-            android:textSize="14sp"
-            android:textColor="#666666" />
-
-        <EditText
-            android:id="@+id/et_password"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:hint="Enter your password"
-            android:inputType="textPassword"
-            android:background="@android:drawable/edit_text"
-            android:padding="12dp"
-            android:layout_marginBottom="24dp" />
-
+        <!-- Manage Faculties Button -->
         <Button
-            android:id="@+id/btn_login"
+            android:id="@+id/btnManageFaculties"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="LOGIN"
-            android:textColor="#ffffff"
-            android:background="#2196F3"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:padding="16dp"
+            android:text="Manage Faculties"
+            android:textAllCaps="false" />
 
+        <!-- Manage Students Button -->
         <Button
-            android:id="@+id/btn_go_to_signup"
+            android:id="@+id/btnManageStudents"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="CREATE NEW ACCOUNT"
-            android:textColor="#2196F3"
-            android:background="#ffffff"
-            android:textStyle="bold"
-            style="?android:attr/borderlessButtonStyle" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:padding="16dp"
+            android:text="Manage Students"
+            android:textAllCaps="false" />
+
+        <!-- Manage Courses Button -->
+        <Button
+            android:id="@+id/btnManageCourses"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:padding="16dp"
+            android:text="Manage Courses"
+            android:textAllCaps="false" />
+
+        <!-- View Enrollments Button -->
+        <Button
+            android:id="@+id/btnEnrollments"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:padding="16dp"
+            android:text="View Enrollments"
+            android:textAllCaps="false" />
+
+        <!-- Available Faculties Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Available Faculties"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:layout_marginBottom="10dp" />
+
+        <TableLayout
+            android:id="@+id/tableFaculties"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1"
+            android:background="?attr/colorSurface"
+            android:padding="8dp" />
 
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Demo: admin / password"
-        android:textSize="12sp"
-        android:textColor="#999999"
-        android:layout_marginTop="20dp" />
-
-</LinearLayout>
+</ScrollView>

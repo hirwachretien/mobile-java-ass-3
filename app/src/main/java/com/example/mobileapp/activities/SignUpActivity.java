@@ -1,16 +1,17 @@
-package com.example.mobileapp;
+package com.example.mobileapp.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import com.example.mobileapp.model.Students;
-import com.example.mobileapp.model.StudentDatabase;
+
+import com.example.mobileapp.R;
+import com.example.mobileapp.dao.DatabaseHelper;
+import com.example.mobileapp.model.Student;
 
 public class SignUpActivity extends AppCompatActivity {
 
@@ -18,11 +19,14 @@ public class SignUpActivity extends AppCompatActivity {
     private RadioGroup rgGender;
     private CheckBox cbTerms;
     private Button btnSignUp, btnBackToLogin;
+    private DatabaseHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
+
+        db = new DatabaseHelper(this);
 
         initializeViews();
         setupClickListeners();
@@ -41,19 +45,8 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        btnSignUp.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                handleSignUp();
-            }
-        });
-
-        btnBackToLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
+        btnSignUp.setOnClickListener(v -> handleSignUp());
+        btnBackToLogin.setOnClickListener(v -> finish());
     }
 
     private void handleSignUp() {
@@ -86,15 +79,21 @@ public class SignUpActivity extends AppCompatActivity {
         String username = email.split("@")[0];
         String gender = (rgGender.getCheckedRadioButtonId() == R.id.rb_male) ? "Male" : "Female";
 
-        Students student = new Students(username, fullName, email, password, gender, phone);
-        StudentDatabase.addStudent(student);
+        // Correct constructor usage
+        Student student = new Student(0, username, fullName, email, password, gender);
 
-        Toast.makeText(this, "Sign up successful!", Toast.LENGTH_SHORT).show();
-
-        navigateToUserDetails(student);
+        // Save student to SQLite database
+        long id = db.addStudent(fullName, gender, email, phone, null); // facultyId can be null
+        if (id > 0) {
+            Toast.makeText(this, "Sign up successful!", Toast.LENGTH_SHORT).show();
+            student.setId((int) id); // Update student ID
+            navigateToUserDetails(student);
+        } else {
+            Toast.makeText(this, "Failed to sign up. Try again.", Toast.LENGTH_SHORT).show();
+        }
     }
 
-    private void navigateToUserDetails(Students student) {
+    private void navigateToUserDetails(Student student) {
         Intent intent = new Intent(SignUpActivity.this, StudentDetailsActivity.class);
         intent.putExtra("username", student.getUsername());
         intent.putExtra("fullName", student.getFullName());
